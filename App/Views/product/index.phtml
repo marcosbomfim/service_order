@@ -9,7 +9,7 @@ echo'</pre>';
         <div class="mx-4 h5">
             <i class="fa-solid fa-user-tie"></i> Produtos  </span> 
         </div>
-        <div class="shadow-sm p-3 mb-5 bg-white rounded p-5 row ">
+        <div class="shadow-sm p-3 mb-3 bg-white rounded py-5 row ">
             <div class="d-flex col-md-6">
                 <div>
                     <a class="btn btn-outline-primary d-flex align-items-center" href="/produto/create">
@@ -28,16 +28,16 @@ echo'</pre>';
                 </form>
             </div>   
         </div>
-         <div class="mt-5 row shadow-sm p-3 mb-5 bg-white rounded">
+         <div class="mt-1 row shadow-sm p-3 mb-5 bg-white rounded">
             <div class="col-md-8">
                 <?php if(isset($_GET['sucesso'])){
                 ?>    
-                <div class="alert p-3 <?=$_GET['sucesso'] === '1' ? 'alert-success': 'alert-danger'?>" role="alert">
-                    <div class="mt-2 fw-bold">
-                        
-                       <?=$_GET['sucesso'] === '1' ? 'Produto cadastrado com sucesso!': 'Falha ao cadastrar produto'?>
+                    <div class="alert p-3 <?=$_GET['sucesso'] === '1' ? 'alert-success': 'alert-danger'?>" role="alert">
+                        <div class="mt-2 fw-bold">
+                            
+                        <?=$_GET['sucesso'] === '1' ? 'Produto cadastrado com sucesso!': 'Falha ao cadastrar produto'?>
+                        </div>
                     </div>
-                </div>
                 <?php
                 }
                 ?>
@@ -47,7 +47,7 @@ echo'</pre>';
                      <div class="border-bottom py-2">
                         Resultado(<?= count($this->view->products) ?>)
                     </div>
-                    <table class="table table-sm striped mt-4">
+                    <table class="table table-sm striped mt-3">
                         <thead>
                             <tr>
                                 <th>Codigo</th>

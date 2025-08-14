@@ -14,12 +14,12 @@ echo'</pre>';
                <div class="py-2 d-flex align-items-center">
                    <i class="fa-solid fa-arrow-left"></i> <a class="nav-link" href="/produto">Voltar</a>
                 </div>
-                <form class="mt-2" action="/produto/store" method="POST">
+                <form class="mt-2" action="/produto/store" method="POST" onsubmit="validate(event)">
                     <div class="row">
                         <div class="col-md-9">
                             <div>
                                 <p class="mb-0 fw-bold">Disponibilidade</p>
-                                <select class="form-select" name="status_id">
+                                <select class="form-select" name="status_id" id="status_id">
                                        <option value="">Selecione...</option>
                                     <?php 
                                         foreach($this->view->statusess as $status){
@@ -28,10 +28,13 @@ echo'</pre>';
                                     <option value="<?= $status['id']?>"><?= $status['name_status']?></option>
                                     <?php } ?>
                                 </select>
+                                <small id="erro-status_id" class="text-danger"></small>
                             </div>
                             <div class="mt-3">
                                 <p class="mb-0 fw-bold">Descrição do produto</p>
-                                <textarea class="form-control" name="product_description"></textarea>
+                                <textarea class="form-control" name="product_description" id="product_description"></textarea>
+                                <small id="erro-product_description" class="text-danger"></small>
+
                             </div>
                         </div>
                     </div>
@@ -44,3 +47,4 @@ echo'</pre>';
         </div>
     </div>    
 </div>
+<script src="\js/product.js"></script>

@@ -1,57 +1,75 @@
-
 <div class="row mt-5">
     <div class="col">
-        <div>
-            <h3 id="order">Ordens de Serviço</h3>    
+          <div class="mx-4 h5">
+            <i class="fa-solid fa-user-tie"></i> Ordens de Serviço  </span> 
         </div>
-        <div class="shadow-sm p-3 mb-5 bg-white rounded p-5 row mt-4">
-            <div class="d-flex col-md-6">
+        <div class="shadow-sm p-3 mb-3 bg-white rounded py-5 row mt-4">
+             <div class="d-flex col-md-6">
                 <div>
-                    <a href="/order/create" class="btn btn-outline-primary d-flex align-items-center">
-                        <i class="fa-solid fa-plus"></i><span class="mx-2">Nova</span> </a href="/order/create">
+                    <a class="btn btn-outline-primary d-flex align-items-center" href="/order/create">
+                        <i class="fa-solid fa-plus"></i><span class="mx-2">Novo</span> </a>
                 </div>
-                
-                <div class="input-group mx-4">
-                    <input type="text" class="form-control" placeholder="Pesquisar..." aria-label="Pesquisar cliente" 
-                    aria-describedby="basic-addon2">
-                    <div class="input-group-append">
-                         <button class="btn btn-outline-primary" type="button">
-                            <i class="fa-solid fa-magnifying-glass"></i> <span class="mx-2">Buscar</span>
-                        </button>
+                <form action="/order" method="POST">
+                    <div class="input-group mx-4">
+                        <input type="text" name="name" class="form-control" placeholder="Pesquisar..." aria-label="Pesquisar ordens" 
+                        aria-describedby="basic-addon2">
+                        <div class="input-group-append">
+                            <button class="btn btn-outline-primary" type="submit">
+                                <i class="fa-solid fa-magnifying-glass"></i> <span class="mx-2">Buscar</span>
+                            </button>
+                        </div>
                     </div>
-                </div>
+                </form>
             </div>   
         </div>
-        <div class="mt-5 row shadow-sm p-3 mb-5 bg-white rounded">
+        <div class="mt-1 row shadow-sm p-3 mb-2 bg-white rounded">
             <div class="col-md-8">
-                <div class="border-bottom py-2">
-                    Resultado
-                </div>
-                <table class="table table-sm striped mt-4">
-                    <thead>
-                        <tr>
-                            <th>Nome</th>
-                            <th>CPF</th>
-                            <th>Endereço</th>
-                            <th>Detalhes</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Marcos Bomfim Teixera</td>
-                            <td>427.988********</td>
-                            <td>Yukio fuziy, 27</td>
-                            <td class="px-4"><a href="/cliente?customer=2"><i class="fa-solid fa-circle-info"></i></a></td>
-                        </tr>
+                 <?php if(isset($_GET['sucesso'])){
+                ?>    
+                    <div class="alert p-3 <?=$_GET['sucesso'] === '1' ? 'alert-success': 'alert-danger'?>" role="alert">
+                        <div class="mt-2 fw-bold">
+                            
+                        <?=$_GET['sucesso'] === '1' ? 'Orderm de serviço cadastrada com sucesso!': 'Falha ao cadastrar orderm de serviço'?>
+                        </div>
+                    </div>
+                <?php
+                }
+                ?>
+                <?php if(isset($this->view->orders) && count($this->view->orders) > 0){
+                ?>  
+                    <div class="border-bottom py-2">
+                        Resultado(<?=count($this->view->orders)?>)
+                    </div>
+                    <table class="table table-sm striped mt-3">
+                        <thead>
                             <tr>
-                            <td>Marcos Bomfim Teixera</td>
-                            <td>427.988********</td>
-                            <td>Yukio fuziy, 27</td>
-                            <td class="px-4"><i class="fa-solid fa-circle-info"></i></td>
-                        </tr>
-                         
-                    </tbody>
-                </table>
+                                <th>Codigo</th>
+                                <th>Data Abertura</th>
+                                <th>Cliente</th>
+                                <th>CPF Cliente</th>
+                                <th>Descrição do Produto</th>
+
+                            </tr>
+                        </thead>
+                    <tbody>
+                            <?php
+                            foreach($this->view->orders as $order){
+                            ?>
+                            <tr>
+                                <td><?=$order['id']?></td>
+                                <td><?=date('d/m/Y', strtotime($order['created_at']))?></td>
+                                <td><?=$order['name']?></td>
+                                <td><?=substr($order['cpf'], 0, 6)?>*****</td>
+                                <td><?=$order['product_description']?></td>
+                            </tr>
+                            <?php
+                                }
+                            ?>
+                        </tbody>
+                    </table>
+                <?php
+                    }
+                ?>
             </div>
           
         </div>

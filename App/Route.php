@@ -60,7 +60,11 @@ class Route extends Bootstrap
             'controller' => 'orderController',
             'action' => 'create'
         );
-      
+        $routes['order/store'] = array(
+            'route' => '/order/store',
+            'controller' => 'orderController',
+            'action' => 'store'
+        );
         $this->setRoutes($routes);
     }
     

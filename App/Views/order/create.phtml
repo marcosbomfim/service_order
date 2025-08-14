@@ -1,49 +1,118 @@
 <div class="row mt-5">
     <div class="col">
-        <div>
-            <h3 id="order">Cadastro</h3>    
+      <div class="mx-4 h5">
+            <i class="fa-solid fa-clipboard-list"></i>  Cadastrar Ordem de Serviço  </span> 
         </div>
         <div class="mt-3 row shadow-sm p-3 mb-5 bg-white rounded">
             <div class="col-md-6">
-                <div class="py-2">
-                   <i class="fa-solid fa-clipboard-list h5 text-primary"></i>  Dados da Ordem de Serviço
+                 <div class="py-2 d-flex align-items-center">
+                    <i class="fa-solid fa-arrow-left"></i> <a class="nav-link" href="/order">Voltar</a>
                 </div>
-                <form class="mt-2">
-                    <div class="row">
-                        <div class="col-md-6">
+                <div class="row">
+                    <div class="col-md-6">
+                        <form action="/order/store" method="POST" onsubmit="validate(event)">
                             <div>
                                 <p class="mb-0">Cliente</p>
+                                <input type="hidden" name="customer_cpf" id="customer_cpf">
                                 <div class="input-group">
-                                    <input type="text" class="form-control" disabled placeholder="Selecione..." aria-label="Pesquisar cliente" 
+                                    <input type="text" class="form-control" readonly placeholder="Selecione..." name="name" id="name"
+                                    aria-label="Pesquisar cliente" 
                                     aria-describedby="basic-addon2">
                                     <div class="input-group-append">
-                                        <button class="btn btn-outline-primary" type="button">
+                                        
+                                        <button type="button" onclick="getCustomers()" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
                                             <i class="fa-solid fa-magnifying-glass"></i></span>
                                         </button>
                                     </div>
                                 </div>
+                                <small id="erro-customer_cpf" class="text-danger"></small>
                             </div>
                             <div class="mt-3">
                                 <p class="mb-0 ">Produto</p>
                                 <div class="input-group">
-                                    <input type="text" class="form-control" disabled placeholder="Selecione..." aria-label="Pesquisar cliente" 
+                                    <input type="hidden" name="product_id" id="product_id">
+                                    <input type="text" class="form-control"
+                                    readonly placeholder="Selecione..." aria-label="Pesquisar cliente" name="product_description" id="product_description" 
                                     aria-describedby="basic-addon2">
                                     <div class="input-group-append">
-                                        <button class="btn btn-outline-primary" type="button">
+                                    <button type="button" onclick="getProducts()" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
                                             <i class="fa-solid fa-magnifying-glass"></i></span>
                                         </button>
                                     </div>
                                 </div>
+                                <small id="erro-product_id" class="text-danger"></small>
+
                             </div>
-                            <button class="btn btn-outline-primary mt-4" type="button">
+                            <button class="btn btn-outline-primary mt-4" type="submit">
                                 Cadastrar
                             </button>
-                        </div>
+                        </form>
                     </div>
-                </form>
-              
+                </div>
             </div>
         </div>
     </div>    
+</div>
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="modal-label">Adicionar</h1>
+        <button type="button" id="btn-close" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" style="max-height:70vh; overflow-y:scroll;">
+        <div id="div-add-customer" class="d-none">
+            <table class="table table-sm striped mt-4">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>CPF</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php
+                    foreach($this->view->customers as $key => $costumer){
+                    ?>
+                    <tr id="tr_custom-<?=$key?>">
+                        <td><?=$costumer['name']?></td>
+                        <td><?=$costumer['cpf']?></td>
+                        <td class="px-4"><button onclick="getValueCustomer(<?=$key?>)" 
+                            class="btn btn-outline-primary btn-sm" type="button">Adicionar</button>
+                        </td>
+                    </tr>
+                    <?php
+                        }
+                    ?>
+                </tbody>
+            </table>
+        </div>
+        <div id="div-add-product" class="d-none">
+            <table class="table table-sm striped mt-4">
+                <thead>
+                    <tr>
+                        <th>Codigo</th>
+                        <th>Descrição</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php
+                    foreach($this->view->products as $product){
+                    ?>
+                    <tr id="tr_prod-<?=$key?>">
+                        <td><?=$product['id']?></td>
+                        <td><?=$product['product_description']?></td>
+                        <td class="py-4"><button onclick="getValueProduct(<?=$key?>)" class="btn btn-outline-primary btn-sm" type="button">Adicionar</button></td>
+                    </tr>
+                    <?php
+                        }
+                    ?>
+                </tbody>
+            </table>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 <script src="\js/order.js"></script>
