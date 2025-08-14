@@ -59,10 +59,7 @@ class CustomerController extends Controller
             echo 'erro ->'.$e->getMessage();
         }
             
-
-        $allCustomers = $customer->customersWithAddress();
-        $this->view->customers = $allCustomers;
-        return $this->render('index');
+        
 
         
     }

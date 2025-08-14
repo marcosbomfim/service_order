@@ -49,3 +49,5 @@ ALTER TABLE orders
 ADD CONSTRAINT fk_orders_products
 FOREIGN KEY (product_id)
 REFERENCES products(id);
+
+insert into statusses (name_status, desciption) values ('Disponível', 'Status referente a produtos ainda comercializados'), ('Indisponível', 'status referente a produtos fora de comércio');

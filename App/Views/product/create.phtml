@@ -1,33 +1,41 @@
+<!-- <?php  
+echo'<pre>';
+print_r($this->view->statusess); 
+echo'</pre>';
+?> -->
+
 <div class="row mt-5">
     <div class="col">
-        <div>
-            <h3>Cadastro</h3>    
+       <div class="mx-4 h5">
+            <i class="fa-solid fa-suitcase"></i> Cadastro de Produto  </span> 
         </div>
         <div class="mt-3 row shadow-sm p-3 mb-5 bg-white rounded">
             <div class="col-md-6">
-                <div class="py-2">
-                   <i class="fa-solid fa-clipboard-list h5 text-primary"></i>  Novo Produto
+               <div class="py-2 d-flex align-items-center">
+                   <i class="fa-solid fa-arrow-left"></i> <a class="nav-link" href="/produto">Voltar</a>
                 </div>
-                <form class="mt-2">
+                <form class="mt-2" action="/produto/store" method="POST">
                     <div class="row">
                         <div class="col-md-9">
                             <div>
                                 <p class="mb-0 fw-bold">Disponibilidade</p>
-                                <select class="form-select">
-                                    <option>Disponível</option>
-                                    <option>Indisponível</option>
-
+                                <select class="form-select" name="status_id">
+                                       <option value="">Selecione...</option>
+                                    <?php 
+                                        foreach($this->view->statusess as $status){
+                                    ?>
+                                 
+                                    <option value="<?= $status['id']?>"><?= $status['name_status']?></option>
+                                    <?php } ?>
                                 </select>
                             </div>
                             <div class="mt-3">
                                 <p class="mb-0 fw-bold">Descrição do produto</p>
-                                <textarea class="form-control">
-
-                                </textarea>
+                                <textarea class="form-control" name="product_description"></textarea>
                             </div>
                         </div>
                     </div>
-                    <button class="btn btn-outline-primary mt-4" type="button">
+                    <button class="btn btn-outline-primary mt-4" type="submit">
                         Cadastrar
                     </button>
                 </form>

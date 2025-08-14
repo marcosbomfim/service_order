@@ -45,6 +45,11 @@ class Route extends Bootstrap
             'controller' => 'productController',
             'action' => 'create'
         );
+        $routes['produto/store'] = array(
+            'route' => '/produto/store',
+            'controller' => 'productController',
+            'action' => 'store'
+        );
         $routes['order'] = array(
             'route' => '/order',
             'controller' => 'orderController',

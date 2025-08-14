@@ -32,9 +32,10 @@
             <div class="col-md-8">
                 <?php if(isset($_GET['sucesso'])){
                 ?>    
-                <div class="'alert alert-success p-3" role="alert">
+                <div class="alert p-3 <?=$_GET['sucesso'] === '1' ? 'alert-success': 'alert-danger'?>" role="alert">
                     <div class="mt-2 fw-bold">
-                    Usuário cadastrado com sucesso!
+                        
+                       <?=$_GET['sucesso'] === '1' ? 'Cliente cadastrado com sucesso!': 'Falha ao cadastrar cliente'?>
                     </div>
                 </div>
                 <?php
@@ -75,7 +76,6 @@
                 }
                 ?>   
             </div>
-          
         </div>
     </div>    
 </div>

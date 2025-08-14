@@ -15,7 +15,8 @@ abstract class Model
     private $values = [];
     private $result;
     private $join;
-
+    private $columnsOrderBy=[];
+    private $order;
     public function __construct()
     {
         $this->conn = Connection::createConnection();
@@ -24,7 +25,7 @@ abstract class Model
     public function all()
     {
         $query = "SELECT * FROM $this->table";
-        return $this->conn->query($query)->fetchAll();
+        return $this->conn->query($query)->fetchAll(\PDO::FETCH_ASSOC);
     }
     public function create(Array $values)
     {
@@ -84,7 +85,6 @@ abstract class Model
                   $this->query .= ' AND ';
             }
             $this->query .= $v['column']." ". $v['op']." ". ' :'.$v['column'];
-           
         }
         return $this;
     }
@@ -97,6 +97,22 @@ abstract class Model
     public function join($table, $primaryKey, $foreinKey)
     {
         $this->join .= 'JOIN '.$table.' ON '.$this->table.'.'.$primaryKey.' = '.$table.'.'.$foreinKey.' ';
+        return $this;
+    }
+    private function getOrderBy()
+    {
+        if(count($this->columnsOrderBy) === 0 || $this->order === ''){
+            return '';
+        }
+        $columnsString = implode(',', $this->columnsOrderBy);
+
+        $this->query .= ' ORDER BY '.$columnsString.' '.$this->order;
+
+    }
+    public function orderBy($columns, $order){
+        $this->columnsOrderBy = $columns;
+        $this->order = $order;
+       
         return $this;
     }
     public function beginTransaction()
@@ -115,8 +131,8 @@ abstract class Model
     {
        
         $this->getQueryWhere();
+        $this->getOrderBy();
         $this->getBindValue();
-     
         return $this->result;
     }
 }
