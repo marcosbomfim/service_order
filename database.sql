@@ -10,16 +10,17 @@ number int not null
 create table customers (
 cpf varchar(11) PRIMARY KEY not null,    
 name varchar(255) not null,
-address_id BIGINT UNSIGNED not null
+address_id BIGINT UNSIGNED not null,
+created_at timestamp DEFAULT CURRENT_TIMESTAMP
 );
 create table statusses(
 id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT not null,
 name_status varchar(255) not null,
-desciption varchar(255) null,    
+desciption varchar(255) null    
 );
 create table products(
 id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT not null,
-product_description longText,
+product_description longText not null,
 status_id BIGINT UNSIGNED not null
 );
 create table orders(
@@ -27,7 +28,7 @@ id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT not null,
 created_at timestamp DEFAULT CURRENT_TIMESTAMP,
 updated_at timestamp null,
 customer_cpf varchar(11) not null,
-product_id BIGINT UNSIGNED PRIMARY KEY
+product_id BIGINT UNSIGNED
 );
 
 ALTER TABLE customers

@@ -35,7 +35,9 @@
                 <?php
                 }
                 ?>
-                <?php if(isset($this->view->orders) && count($this->view->orders) > 0){
+                <?php 
+                    if(isset($this->view->orders)){
+                        if(count($this->view->orders) > 0){   
                 ?>  
                     <div class="border-bottom py-2">
                         Resultado(<?=count($this->view->orders)?>)
@@ -68,7 +70,10 @@
                         </tbody>
                     </table>
                 <?php
+                    }else{
+                        echo 'Sem Resultado...';
                     }
+                }
                 ?>
             </div>
           

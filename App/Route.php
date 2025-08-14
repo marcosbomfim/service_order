@@ -1,4 +1,5 @@
 <?php
+//aqui foi separado a logica de roteamento com a definição das rotas extendo a classe bootstrap
 
 namespace App;
 use App\Bootstrap;
@@ -7,8 +8,7 @@ class Route extends Bootstrap
 {
     private Array $routes;
 
-  
-    public function initRoutes()
+    public function initRoutes() // cria as rotas com base em um array que contém os parametros necessarios(route, controller, action)
     {
         $routes['home'] = array(
             'route' => '/',

@@ -1,4 +1,6 @@
 
+//lógica para manipular o modal e recuperar os dados
+
 function getCustomers(){
 
     $('#div-add-customer').removeClass('d-none');
@@ -28,7 +30,7 @@ function getValueProduct(id_tr){
     $('#btn-close').click()
 
 }
-function validate(e){
+function validate(e){ // validação do formulario order
 
     e.preventDefault();
     

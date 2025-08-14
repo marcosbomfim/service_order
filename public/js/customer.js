@@ -20,9 +20,9 @@ function navCustomer(nav){
 
 
 //Buscar cep
-function validate(e){
+function validate(e){ // validação do formulario cliente
 
-    e.preventDefault();
+    e.preventDefault(); // interrompe o envio do formulario
     
     const fields = ['name', 'cpf', 'cep', 'state', 'city', 'neighborhood', 'street', 'number'];
     let validacao = true
@@ -33,16 +33,16 @@ function validate(e){
            validacao = false;
         }
     });
-    if(!validateCPF($('#cpf').val())){
+    if(!validateCPF($('#cpf').val())){ // validação do cpf
         $('#erro-cpf').text(`CPF inválido`)
     }
     if(validacao){
       
-        e.target.submit()
+        e.target.submit() // envia caso nenhum for vazio
     }
    
 }
-function validateCPF(cpf){
+function validateCPF(cpf){ // logica de validação de cpf
   
     var Soma;
     var Resto;
@@ -64,7 +64,7 @@ function validateCPF(cpf){
     return true;
 
 }
-function getCep(e){
+function getCep(e){ // recupera cep via ajax
     $('#erro-cep').text()
     $('#erro-number').text()
     
@@ -87,22 +87,8 @@ function getCep(e){
         $('#number').focus()
   
     }).fail(function(e) {
-        console.log(e)
+        $('#erro-cep').text('Falha ao obter CEP')
+
   })
 
 }
-/*{
-    "cep": "17522-660",
-    "logradouro": "Rua Yukio Fuziy",
-    "complemento": "",
-    "unidade": "",
-    "bairro": "Núcleo Habitacional Nova Marília",
-    "localidade": "Marília",
-    "uf": "SP",
-    "estado": "São Paulo",
-    "regiao": "Sudeste",
-    "ibge": "3529005",
-    "gia": "4388",
-    "ddd": "14",
-    "siafi": "6681"
-}*/

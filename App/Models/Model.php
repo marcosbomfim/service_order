@@ -1,5 +1,8 @@
 <?php
 
+// Foi abstraido as classes de modelos, de uma forma que seja possivél utilizar consultas comuns para outros modelos, 
+// melhorando a forma de se inscrever as querys. 
+
 namespace App\Models;
 use App\Connection;
 
@@ -7,9 +10,9 @@ abstract class Model
 {
     protected \PDO $conn; 
 
-    protected $table;
-    protected $fillable;
-    protected $hiddens;
+    protected $table; // precisa ser definido na classe filha;
+    protected $fillable; // array[] com o nome das colunas a serem submetidas
+    protected $hiddens; // esconde colunas caso implementado, como password e outros campos sensíveis.
     private $attrs;
     private $query = 'SELECT * ';
     private $values = [];
@@ -19,10 +22,10 @@ abstract class Model
     private $order;
     public function __construct()
     {
-        $this->conn = Connection::createConnection();
+        $this->conn = Connection::createConnection(); //recebe a conexão com o banco
     }
 
-    public function all()
+    public function all() // recupera todos os registros de uma tablela
     {
         $query = "SELECT * FROM $this->table";
         return $this->conn->query($query)->fetchAll(\PDO::FETCH_ASSOC);

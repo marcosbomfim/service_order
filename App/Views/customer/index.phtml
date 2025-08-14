@@ -41,11 +41,15 @@
                 <?php
                 }
                 ?>
-                <?php if(isset($this->view->customers) && count($this->view->customers) > 0){
-                ?>   
+                <?php 
+                    if(isset($this->view->customers)){
+                
+                    if(count($this->view->customers) >0){
+                    
+                ?> 
                 <div >
                      <div class="border-bottom py-2">
-                        Resultado
+                        Resultado(<?=count($this->view->customers)?>)
                     </div>
                     <table class="table table-sm striped mt-3">
                         <thead>
@@ -67,12 +71,17 @@
                                 <td class="px-4"><a href="/cliente?customer=<?=$costumer['cpf']?>"><i class="fa-solid fa-circle-info"></i></a></td>
                             </tr>
                             <?php
-                                }
+                                
+                            }
+                            
                             ?>
                         </tbody>
                     </table>
                 </div>
                 <?php 
+                    }else{
+                        echo 'Sem Resultado...';
+                    }
                 }
                 ?>   
             </div>

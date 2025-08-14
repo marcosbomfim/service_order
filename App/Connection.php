@@ -4,7 +4,7 @@ namespace App;
 
 class Connection {
 
-	public static function createConnection() 
+	public static function createConnection() //realiza conexão com o banco de dados
     {
 		try {
 
@@ -17,7 +17,7 @@ class Connection {
 		}
         catch (\PDOException $e) 
         {
-			
+			//tratar erros
 		}
 	}
 }

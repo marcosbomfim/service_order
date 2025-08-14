@@ -41,9 +41,11 @@ echo'</pre>';
                 <?php
                 }
                 ?>
-                <?php if(isset($this->view->products) && count($this->view->products) > 0){
+                <?php 
+                    if(isset($this->view->products)){
+                        if(count($this->view->products) > 0){
                 ?>   
-                <div >
+                <div>
                      <div class="border-bottom py-2">
                         Resultado(<?= count($this->view->products) ?>)
                     </div>
@@ -72,6 +74,9 @@ echo'</pre>';
                     </table>
                 </div>
                 <?php 
+                    }else{
+                        echo 'Sem Resultado...';
+                    }
                 }
                 ?>   
             </div>

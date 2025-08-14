@@ -10,7 +10,6 @@ class ProductController extends Controller
     {
         $product = new Product();
 
-        $products = [];
         if(isset($_POST['name'])){
 
            $name = $_POST['name'];
@@ -21,8 +20,9 @@ class ProductController extends Controller
            ->where('product_description', 'LIKE', '%'.$name.'%')
            ->orderBy(['products.id'], 'DESC')
            ->get();
+           $this->view->products = $products;
         }
-        $this->view->products = $products;
+        
 
         return $this->render('index');
     }
@@ -43,10 +43,6 @@ class ProductController extends Controller
         }catch(\Exception $e){
             header('Location: /produto?sucesso=0');
         }
-        // echo'<pre>';
-        // print_r($_POST); 
-        // echo'</pre>';
-
     }
   
   

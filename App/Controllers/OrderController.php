@@ -13,17 +13,15 @@ class OrderController extends Controller
     public function index()
     {
         $order = new Order();
-        $orders = [];
+   
         if(isset($_POST['name'])){
             $name = $_POST['name'];
             $orders = $order->join('customers', 'customer_cpf', 'cpf')->join('products', 'product_id', 'id')->where('name', 'LIKE', '%'.$name.'%')->get();
+            $this->view->orders = $orders;
         }
-        $this->view->orders = $orders;
-
         return $this->render('index');
-
     }
-     public function create()
+    public function create()
     {
         $customer = new Customer();
         $product = new Product();
