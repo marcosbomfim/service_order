@@ -1,0 +1,81 @@
+<?php  
+// echo'<pre>';
+// print_r($this->view->customers); 
+// echo'</pre>';
+?>
+<div class="row mt-5">
+    <div class="col">
+        <div class="mx-4 h5">
+            <i class="fa-solid fa-user-tie"></i> Clientes  </span> 
+        </div>
+        <div class="shadow-sm mb-5 bg-white rounded mt-4 p-3 row">
+            <div class="d-flex col-md-6">
+                <div>
+                    <a class="btn btn-outline-primary d-flex align-items-center" href="/cliente/create">
+                        <i class="fa-solid fa-plus"></i><span class="mx-2">Novo</span> </a>
+                </div>
+                <form action="/cliente" method="POST">
+                    <div class="input-group mx-4">
+                        <input type="text" name="name" class="form-control" placeholder="Pesquisar..." aria-label="Pesquisar cliente" 
+                        aria-describedby="basic-addon2">
+                        <div class="input-group-append">
+                            <button class="btn btn-outline-primary" type="submit">
+                                <i class="fa-solid fa-magnifying-glass"></i> <span class="mx-2">Buscar</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>   
+        </div>
+       
+        <div class="mt-5 row shadow-sm p-3 mb-5 bg-white rounded">
+            <div class="col-md-8">
+                <?php if(isset($_GET['sucesso'])){
+                ?>    
+                <div class="'alert alert-success p-3" role="alert">
+                    <div class="mt-2 fw-bold">
+                    Usuário cadastrado com sucesso!
+                    </div>
+                </div>
+                <?php
+                }
+                ?>
+                <?php if(isset($this->view->customers) && count($this->view->customers) > 0){
+                ?>   
+                <div >
+                     <div class="border-bottom py-2">
+                        Resultado
+                    </div>
+                    <table class="table table-sm striped mt-4">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>CPF</th>
+                                <th>Endereço</th>
+                                <th>Detalhes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php
+                            foreach($this->view->customers as $costumer){
+                            ?>
+                            <tr>
+                                <td><?=$costumer['name']?></td>
+                                <td><?=substr($costumer['cpf'], 0, 6)?>*****</td>
+                                <td><?=$costumer['city'].', '.$costumer['state']?></td>
+                                <td class="px-4"><a href="/cliente?customer=<?=$costumer['cpf']?>"><i class="fa-solid fa-circle-info"></i></a></td>
+                            </tr>
+                            <?php
+                                }
+                            ?>
+                        </tbody>
+                    </table>
+                </div>
+                <?php 
+                }
+                ?>   
+            </div>
+          
+        </div>
+    </div>    
+</div>

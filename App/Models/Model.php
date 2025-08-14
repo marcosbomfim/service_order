@@ -1,0 +1,122 @@
+<?php
+
+namespace App\Models;
+use App\Connection;
+
+abstract class Model
+{
+    protected \PDO $conn; 
+
+    protected $table;
+    protected $fillable;
+    protected $hiddens;
+    private $attrs;
+    private $query = 'SELECT * ';
+    private $values = [];
+    private $result;
+    private $join;
+
+    public function __construct()
+    {
+        $this->conn = Connection::createConnection();
+    }
+
+    public function all()
+    {
+        $query = "SELECT * FROM $this->table";
+        return $this->conn->query($query)->fetchAll();
+    }
+    public function create(Array $values)
+    {
+        $orderedValues = [];
+        foreach ($this->fillable as $field) {
+            $orderedValues[$field] = $values[$field] ?? null; 
+        }
+        $fields = implode(', ', $this->fillable);
+        $binds = array_map(function ($field) {
+            return ":$field";
+        }, array_keys($orderedValues));
+
+        $fieldsBind = implode(', ', $binds);
+        $query = "INSERT INTO {$this->table} ($fields) VALUES ($fieldsBind)";
+        $stmt = $this->conn->prepare($query);
+        // return $query;
+        foreach($values as $key => $value){
+            $stmt->bindValue(":$key", $value);
+        }
+        $stmt->execute();
+
+        return $this->conn->lastInsertId();
+    }
+    public function selectAttributes(Array $attrs = [])
+    {
+        if($attrs){
+            $this->attrs = 'SELECT '. implode(', ', $attrs). " from $this->table ";
+            return $this;
+        }
+        $this->attrs = 'SELECT * '. " from $this->table ";
+        return $this;
+    }
+    private function getBindValue()
+    {
+        $stmt = $this->conn->prepare($this->query);
+
+        foreach($this->values as $v){
+            $column = $v['column'];
+            $value = $v['value'];
+
+            $stmt->bindValue(":$column", $value);
+        }
+        $stmt->execute();
+        $this->result = $stmt->fetchAll(\PDO::FETCH_ASSOC);
+    }
+    private function getQueryWhere(){
+
+        $this->query = ($this->attrs != '') ? $this->attrs : $this->query. "from $this->table ";
+        $this->query .= $this->join;
+
+        foreach($this->values as $key => $v){
+
+            if($key === 0){
+         
+                $this->query .= ' WHERE '; 
+            }else{
+                  $this->query .= ' AND ';
+            }
+            $this->query .= $v['column']." ". $v['op']." ". ' :'.$v['column'];
+           
+        }
+        return $this;
+    }
+    public function where($column, $op, $value)
+    {
+        $query = array('column' => $column, 'op' => $op, 'value' => $value);
+        array_push($this->values, $query);
+        return $this;
+    }
+    public function join($table, $primaryKey, $foreinKey)
+    {
+        $this->join .= 'JOIN '.$table.' ON '.$this->table.'.'.$primaryKey.' = '.$table.'.'.$foreinKey.' ';
+        return $this;
+    }
+    public function beginTransaction()
+    {
+        $this->conn->beginTransaction();
+    }
+    public function commit()
+    {
+        $this->conn->commit();
+    }
+    public function rollBack()
+    {
+        $this->conn->rollBack();
+    }
+    public function get()
+    {
+       
+        $this->getQueryWhere();
+        $this->getBindValue();
+     
+        return $this->result;
+    }
+}

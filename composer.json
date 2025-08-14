@@ -1,0 +1,19 @@
+{
+    "name": "teste/telecontrol",
+    "description": "Teste de desenvolvimento para empresa Telecontrol",
+    "require": {
+        "php": "^8.1"
+        
+    },
+    "authors": [{
+        "name":"Marcos Bomfim Teixeira",
+        "email": "contatomarcos93@gmail.com"
+    }],
+    "autoload": {
+        "psr-4": {
+            "App\\": "App/"
+           
+        }
+    }
+
+}

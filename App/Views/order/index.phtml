@@ -1,0 +1,60 @@
+
+<div class="row mt-5">
+    <div class="col">
+        <div>
+            <h3 id="order">Ordens de Serviço</h3>    
+        </div>
+        <div class="shadow-sm p-3 mb-5 bg-white rounded p-5 row mt-4">
+            <div class="d-flex col-md-6">
+                <div>
+                    <a href="/order/create" class="btn btn-outline-primary d-flex align-items-center">
+                        <i class="fa-solid fa-plus"></i><span class="mx-2">Nova</span> </a href="/order/create">
+                </div>
+                
+                <div class="input-group mx-4">
+                    <input type="text" class="form-control" placeholder="Pesquisar..." aria-label="Pesquisar cliente" 
+                    aria-describedby="basic-addon2">
+                    <div class="input-group-append">
+                         <button class="btn btn-outline-primary" type="button">
+                            <i class="fa-solid fa-magnifying-glass"></i> <span class="mx-2">Buscar</span>
+                        </button>
+                    </div>
+                </div>
+            </div>   
+        </div>
+        <div class="mt-5 row shadow-sm p-3 mb-5 bg-white rounded">
+            <div class="col-md-8">
+                <div class="border-bottom py-2">
+                    Resultado
+                </div>
+                <table class="table table-sm striped mt-4">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>CPF</th>
+                            <th>Endereço</th>
+                            <th>Detalhes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Marcos Bomfim Teixera</td>
+                            <td>427.988********</td>
+                            <td>Yukio fuziy, 27</td>
+                            <td class="px-4"><a href="/cliente?customer=2"><i class="fa-solid fa-circle-info"></i></a></td>
+                        </tr>
+                            <tr>
+                            <td>Marcos Bomfim Teixera</td>
+                            <td>427.988********</td>
+                            <td>Yukio fuziy, 27</td>
+                            <td class="px-4"><i class="fa-solid fa-circle-info"></i></td>
+                        </tr>
+                         
+                    </tbody>
+                </table>
+            </div>
+          
+        </div>
+    </div>    
+</div>
+<script src="\js/order.js"></script>
